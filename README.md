@@ -1,9 +1,12 @@
+<img src="https://raw.githubusercontent.com/ChrisKra/appliance-status-card/main/brand/icon.png" alt="" width="96" align="right">
+
 # Appliance Status Card
 
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 [![Validate](https://github.com/ChrisKra/appliance-status-card/actions/workflows/validate.yml/badge.svg)](https://github.com/ChrisKra/appliance-status-card/actions/workflows/validate.yml)
 
 A compact Home Assistant dashboard card for washing machines, dryers, dishwashers and other appliances that run a program.
+
+![Appliance Status Card – running, done and idle](https://raw.githubusercontent.com/ChrisKra/appliance-status-card/main/images/overview-light.png)
 
 - **Status icon** in three colours: running, done (with a check-mark badge) and idle
 - **Secondary line** with the current program phase (with an animated phase icon) or the program name, plus the finish time
@@ -13,18 +16,26 @@ A compact Home Assistant dashboard card for washing machines, dryers, dishwasher
 
 ## Installation
 
-### HACS (recommended)
+<!-- ha-marketplace:exclude-start -->
+### Marketplace (recommended)
 
-1. Open HACS → **⋮** → **Custom repositories**
-2. Add `https://github.com/ChrisKra/appliance-status-card` with type **Dashboard**
-3. Search for **Appliance Status Card** and download it
-4. Reload your browser
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=ChrisKra&repository=appliance-status-card&category=plugin)
+
+Or add it by hand:
+
+1. Go to **Settings** → **Marketplace**
+2. Select **Add from link** in the upper-right corner
+3. Enter `https://github.com/ChrisKra/appliance-status-card` and select **Add** (type: **Dashboard**)
+4. Download **Appliance Status Card** and reload your browser
+
+On Home Assistant versions before 2026.11, add the same link as a custom repository of type **Dashboard** in HACS.
 
 ### Manual
 
 1. Download `appliance-status-card.js` from the latest release
 2. Copy it to `config/www/`
 3. Add a dashboard resource: `/local/appliance-status-card.js` (type: JavaScript module)
+<!-- ha-marketplace:exclude-end -->
 
 ## Usage
 
@@ -48,6 +59,16 @@ finish_time_entity: sensor.washing_machine_finish_time
 progress_entity: sensor.washing_machine_progress
 phase_entity: sensor.washing_machine_phase
 ```
+
+### Display modes
+
+`secondary_info_style: combined` shows phase and finish time on one line; `secondary_info_mode: program` shows the program name instead of the phase.
+
+![Combined and program display modes](https://raw.githubusercontent.com/ChrisKra/appliance-status-card/main/images/modes.png)
+
+The card follows your theme, including dark mode:
+
+![Appliance Status Card in dark mode](https://raw.githubusercontent.com/ChrisKra/appliance-status-card/main/images/overview-dark.png)
 
 ## Options
 
