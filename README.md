@@ -1,0 +1,115 @@
+# Appliance Status Card
+
+[![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
+[![Validate](https://github.com/ChrisKra/appliance-status-card/actions/workflows/validate.yml/badge.svg)](https://github.com/ChrisKra/appliance-status-card/actions/workflows/validate.yml)
+
+A compact Home Assistant dashboard card for washing machines, dryers, dishwashers and other appliances that run a program.
+
+- **Status icon** in three colours: running, done (with a check-mark badge) and idle
+- **Secondary line** with the current program phase (with an animated phase icon) or the program name, plus the finish time
+- **Progress bar** with the remaining time while a program is running
+- Works with any integration – you only point it at your existing entities
+- Visual editor support, no other custom cards required
+
+## Installation
+
+### HACS (recommended)
+
+1. Open HACS → **⋮** → **Custom repositories**
+2. Add `https://github.com/ChrisKra/appliance-status-card` with type **Dashboard**
+3. Search for **Appliance Status Card** and download it
+4. Reload your browser
+
+### Manual
+
+1. Download `appliance-status-card.js` from the latest release
+2. Copy it to `config/www/`
+3. Add a dashboard resource: `/local/appliance-status-card.js` (type: JavaScript module)
+
+## Usage
+
+Minimal:
+
+```yaml
+type: custom:appliance-status-card
+entity: binary_sensor.washing_machine_running
+```
+
+Full example:
+
+```yaml
+type: custom:appliance-status-card
+entity: binary_sensor.washing_machine_running
+name: Washing machine
+icon: mdi:washing-machine
+remaining_minutes_entity: sensor.washing_machine_remaining_minutes
+remaining_time_entity: sensor.washing_machine_remaining_time
+finish_time_entity: sensor.washing_machine_finish_time
+progress_entity: sensor.washing_machine_progress
+phase_entity: sensor.washing_machine_phase
+```
+
+## Options
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `entity` | entity | **required** | Entity that is `on` while the appliance runs |
+| `name` | string | `Appliance` | Card title |
+| `icon` | icon | `mdi:washing-machine` | Main icon |
+| `remaining_minutes_entity` | entity | – | Remaining time as a number of minutes |
+| `remaining_time_entity` | entity | – | Remaining time as text (e.g. `1 h 12 min`), shown in the progress bar |
+| `finish_time_entity` | entity | – | Finish time as text (e.g. `14:35`), shown as "Done at …" |
+| `progress_entity` | entity | – | Progress in percent (0–100) |
+| `phase_entity` | entity | – | Current program phase (e.g. `Washing`, `Spinning`) |
+| `program_entity` | entity | – | Current program name, used with `secondary_info_mode: program` |
+| `uptime_entity` | entity | `sensor.uptime` | Timestamp sensor of the last Home Assistant start; suppresses the "done" state right after a restart |
+| `active_states` | list | `[on]` | States of `entity` that count as running |
+| `min_minutes_active` | number | `2` | Below this many remaining minutes the program is treated as done |
+| `use_minutes_threshold` | boolean | `true` | Enable the `min_minutes_active` rule (needs `remaining_minutes_entity`) |
+| `done_window_minutes` | number | `60` | How long the "done" state is shown after the appliance switched off |
+| `secondary_info_mode` | `phase` \| `program` | `phase` | Show the phase with an icon, or the program name |
+| `secondary_info_style` | `alternate` \| `combined` | `alternate` | In `phase` mode: fade between phase and finish time, or show both on one line |
+| `phase_icons` | map | see below | Icon and rotation speed per phase |
+| `colors` | map | see below | Colour overrides |
+| `tap_action` | action | `more-info` | `more-info`, `toggle`, `navigate`, `url`, `perform-action` or `none` |
+
+### Phase icons
+
+Keys are the phase states reported by your `phase_entity`. `spin` is the duration of one rotation in seconds (`0` = no animation). Setting `phase_icons` replaces the defaults.
+
+```yaml
+phase_icons:
+  Weighing: { icon: mdi:scale, spin: 0 }
+  Washing: { icon: mdi:circle-half-full, spin: 1.5 }
+  Rinsing: { icon: mdi:water, spin: 0 }
+  Spinning: { icon: mdi:cached, spin: 0.25 }
+  Drying: { icon: mdi:tumble-dryer, spin: 0 }
+  Delaying: { icon: mdi:timer-sand, spin: 0 }
+```
+
+### Colours
+
+Any subset can be overridden:
+
+```yaml
+colors:
+  active: "#44739e"
+  active_bg: "rgba(68,115,158,0.2)"
+  active_muted: "rgba(68,115,158,0.7)"
+  done: "#4caf50"
+  done_bg: "rgba(76,175,80,0.2)"
+  idle: "#9e9e9e"
+  idle_bg: "rgba(158,158,158,0.2)"
+```
+
+## States
+
+| State | When | Display |
+| --- | --- | --- |
+| Running | `entity` is on (and enough minutes remain) | Blue icon, phase/finish time, progress bar |
+| Done | Switched off within `done_window_minutes`, or fewer than `min_minutes_active` minutes left | Green icon with check badge, "Off · Done" |
+| Idle | Otherwise | Grey icon, "Off" |
+
+## License
+
+MIT
