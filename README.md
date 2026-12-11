@@ -1,6 +1,4 @@
-<img src="https://raw.githubusercontent.com/ChrisKra/appliance-status-card/main/brand/icon.png" alt="" width="96" align="right">
-
-# Appliance Status Card
+# <img src="https://raw.githubusercontent.com/ChrisKra/appliance-status-card/main/brand/icon.png" alt="" width="56" align="absmiddle"> Appliance Status Card
 
 [![Validate](https://github.com/ChrisKra/appliance-status-card/actions/workflows/validate.yml/badge.svg)](https://github.com/ChrisKra/appliance-status-card/actions/workflows/validate.yml)
 
