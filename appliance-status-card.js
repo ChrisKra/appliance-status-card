@@ -5,7 +5,7 @@
  * phase or program name, and a progress bar with the remaining time.
  */
 
-const CARD_VERSION = "1.0.0";
+const CARD_VERSION = "1.0.1";
 
 const DEFAULT_COLORS = {
   active: "#44739e",
