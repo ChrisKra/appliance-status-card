@@ -56,26 +56,33 @@ const CHECK_SVG = `<svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6" fi
 const STYLES = `
   :host { display: block; height: 100%; }
   ha-card {
+    display: flex;
+    align-items: center;
     height: 100%;
     box-sizing: border-box;
     padding: 9px;
     overflow: hidden;
+    line-height: normal;
+    color: var(--primary-text-color);
   }
   ha-card.running { padding: 14px 9px 11px 9px; }
   ha-card.clickable { cursor: pointer; }
   .grid {
     display: grid;
+    width: 100%;
+    align-items: center;
     grid-template-areas: "icon name" "icon info" "bar bar";
     grid-template-columns: 40px 1fr;
-    grid-template-rows: 18px 18px auto;
-    align-items: center;
+    grid-template-rows: 36px;
   }
+  .ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .icon-cell {
     grid-area: icon;
     position: relative;
+    justify-self: start;
+    align-self: start;
     width: 36px;
     height: 36px;
-    align-self: start;
   }
   .icon-bg {
     width: 36px;
@@ -85,7 +92,7 @@ const STYLES = `
     align-items: center;
     justify-content: center;
   }
-  .icon-bg ha-icon { --mdc-icon-size: 24px; width: 24px; height: 24px; display: flex; }
+  .icon-bg ha-icon { --mdc-icon-size: 24px; width: 24px; height: 24px; }
   .badge {
     position: absolute;
     top: 0;
@@ -102,22 +109,20 @@ const STYLES = `
   .badge svg { width: 9px; height: 9px; display: block; }
   .name {
     grid-area: name;
-    margin-left: 6px;
+    justify-self: start;
+    max-width: calc(100% - 6px);
+    margin: -10px 0 0 6px;
+    padding-bottom: 5px;
     font-size: 14px;
     font-weight: 500;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    color: var(--primary-text-color);
   }
   .info {
     grid-area: info;
-    margin-left: 6px;
+    justify-self: start;
+    align-self: start;
+    max-width: calc(100% - 6px);
+    margin: -14px 0 0 6px;
     font-size: 12px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    color: var(--secondary-text-color);
   }
   .row { display: inline-flex; align-items: center; gap: 3px; }
   .phase-icon {
@@ -427,8 +432,8 @@ class ApplianceStatusCard extends HTMLElement {
           </div>
           ${badge}
         </div>
-        <div class="name">${escapeHtml(c.name)}</div>
-        <div class="info">${this._secondaryInfo(status)}</div>
+        <div class="name ellipsis">${escapeHtml(c.name)}</div>
+        <div class="info ellipsis">${this._secondaryInfo(status)}</div>
         ${active ? this._bar() : ""}
       </div>`;
   }
