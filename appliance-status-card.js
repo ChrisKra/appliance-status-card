@@ -479,7 +479,7 @@ window.customCards.push({
   name: "Appliance Status Card",
   description: "Status, program phase and progress bar for washing machines, dryers and other appliances.",
   preview: true,
-  documentationURL: "https://github.com/ChrisKra/appliance-status-card",
+  documentationURL: "https://github.com/ChrisKra/ha-appliance-status-card",
 });
 
 console.info(
